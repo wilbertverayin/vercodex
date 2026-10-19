@@ -1,0 +1,20 @@
+# Vercodex
+
+> Vercodex makes small apps that each do one job, with no ads, no tracking and no auto-renewing subscriptions.
+
+Built for people with one specific problem to solve. Pro passes last one day or one week and end on their own. Alalarm is on Google Play soon; the labs apps are betas.
+
+## Apps
+- [Alalarm](https://alalarm.vercodex.com/): Interval alarm for Android that repeats every few minutes and rings on silent and locked.
+- [YEP!](https://yep.vercodex.com/): Live year-end party room with a Google sign-in.
+- [Headance](https://headance-six.vercel.app/): Party quiz for video calls, answered by tilting your head left or right, or by tapping. Beta.
+
+## Pages
+- [Vercodex home](https://vercodex.com/): All apps and how Pro passes work.
+- [Alalarm support](https://vercodex.com/alalarm/support.html): Battery settings and fixes for alarms that rang late.
+- [Alalarm privacy policy](https://vercodex.com/alalarm/privacy.html): Alarms stay on the phone; no account, ads or analytics.
+- [Alalarm terms of use](https://vercodex.com/alalarm/terms.html): Terms for Alalarm and Alalarm Pro.
+- [Headance privacy policy](https://vercodex.com/headance/privacy.html): Camera video never leaves the device.
+- [Poofchat support](https://vercodex.com/poofchat/support.html): Help for the chat-by-QR-code app.
+- [Poofchat privacy policy](https://vercodex.com/poofchat/privacy.html): What Poofchat stores and when chats are deleted.
+- [Poofchat account deletion](https://vercodex.com/poofchat/delete-account.html): How to delete a Poofchat account and data.
