@@ -25,20 +25,22 @@ test.describe('Vercodex landing page', () => {
     }
   });
 
-  test('alalarm support page has contact placeholder, battery help and no stale purchase wording', async ({ page }) => {
+  test('alalarm support page has a contact, iPhone and battery help, and no stale purchase wording', async ({ page }) => {
     await page.goto('alalarm/support.html');
     await expect(page.locator('h1')).toHaveText('Alalarm Support');
-    await expect(page.locator('main')).toContainText('support email coming soon');
+    await expect(page.locator('main')).toContainText('vercodex.dev@gmail.com');
+    await expect(page.locator('summary', { hasText: 'iPhone' })).toBeVisible();
     await expect(page.locator('summary', { hasText: 'Samsung' })).toBeVisible();
     await expect(page.locator('summary', { hasText: 'Xiaomi' })).toBeVisible();
     await page.goto('alalarm/privacy.html');
-    await expect(page.locator('main')).not.toContainText(/one-time purchase|App Store/i);
+    await expect(page.locator('main')).not.toContainText(/one-time purchase|one day|one week/i);
   });
 
-  test('alalarm terms page names Google Play and commits to no price or pass length', async ({ page }) => {
+  test('alalarm terms page names both stores and commits to no price or pass length', async ({ page }) => {
     await page.goto('alalarm/terms.html');
     await expect(page.locator('h1')).toHaveText('Alalarm Terms of Use');
     await expect(page.locator('main')).toContainText('Google Play');
+    await expect(page.locator('main')).toContainText('App Store');
     await expect(page.locator('main')).not.toContainText(/₱|PHP|\$|one-time|lifetime|forever|per day|per week|1 day|7 days|one week/i);
     await expect(page.locator('a[href="privacy.html"]').first()).toBeVisible();
     await expect(page.locator('a[href="mailto:vercodex.dev@gmail.com"]')).toBeVisible();
