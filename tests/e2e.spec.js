@@ -8,6 +8,7 @@ test.describe('Vercodex landing page', () => {
 
   test('page title and meta', async ({ page }) => {
     await expect(page).toHaveTitle(/Vercodex/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /small/i);
   });
 
   test('home shows the name and the app list', async ({ page }) => {
@@ -36,15 +37,21 @@ test.describe('Vercodex landing page', () => {
     }
   });
 
-  test('vote list has giftchecker and songvote with vote links', async ({ page }) => {
+  test('next-app section lists ideas without exposing an email', async ({ page }) => {
     for (const idea of ['giftchecker', 'songvote']) {
-      await expect(page.locator(`#vote-ideas li[data-idea="${idea}"] a`, { hasText: 'Vote' })).toHaveAttribute('href', /^mailto:/);
+      await expect(page.locator(`#vote-ideas li[data-idea="${idea}"]`)).toBeVisible();
     }
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    expect(await page.content()).not.toContain('@gmail.com');
   });
 
-  test('next-app section links to an app suggestion email', async ({ page }) => {
-    const link = page.locator('#next-app a', { hasText: 'Suggest an app' });
-    await expect(link).toHaveAttribute('href', /^mailto:/);
+  test('no horizontal overflow and nav links stay on one line on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    for (const a of await page.locator('nav[aria-label="Main"] a').all()) {
+      const box = await a.boundingBox();
+      expect(box.height).toBeLessThan(30);
+    }
   });
 
   test('footer shows brand and country, and no dead links', async ({ page }) => {

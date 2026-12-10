@@ -1,21 +1,30 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<title>Vercodex</title>
+<title>Vercodex · Small apps for exact problems</title>
+<meta name="description" content="Small Android apps that each do one job. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+  nav a { white-space: nowrap; }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 20px !important; padding-right: 20px !important; }
+    #home { padding-top: 56px !important; padding-bottom: 64px !important; }
+    #apps .app { gap: 14px !important; padding: 16px !important; }
+    #apps .app > :first-child { width: 48px !important; height: 48px !important; font-size: 20px !important; }
+    nav[aria-label="Main"] { gap: 14px !important; }
+  }
+</style>
 </head>
 <body>
 <div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
 
   <!-- ============ NAV ============ -->
   <div style="position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
-    <div style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
       <div style="display:flex;align-items:center;gap:13px">
         <img src="img/logo.svg" alt="" width="30" height="30" style="display:block">
         <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em">VERCODEX</span>
@@ -29,7 +38,7 @@
   </div>
 
   <!-- ============ HOME ============ -->
-  <main id="home" style="flex:1;max-width:960px;margin:0 auto;padding:96px 40px 104px;width:100%">
+  <main id="home" class="wrap" style="flex:1;max-width:960px;margin:0 auto;padding:96px 40px 104px;width:100%">
     <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px">Vercodex · small apps</p>
     <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:16ch">Small apps for exact problems.</h1>
     <p style="margin:22px 0 0;font-size:19px;line-height:1.6;color:var(--muted);max-width:50ch">Each app does one job well. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.</p>
@@ -133,24 +142,21 @@
     <!-- NEXT APP -->
     <section id="next-app" style="margin-top:88px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px">
       <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;margin:0 0 8px">What should we build next?</h2>
-      <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Vote for an idea below, or tell us one exact problem a small app could fix.</p>
-      <ul id="vote-ideas" style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Ideas we are weighing for the next small app.</p>
+      <ul id="vote-ideas" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
         <li class="idea" data-idea="giftchecker" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
           <span><span style="font-weight:600">Monito-monita organizer</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Draw names, share wishlists, set the budget for a gift exchange.</span></span>
-          <a href="mailto:vercodex.dev@gmail.com?subject=Vote%3A%20Monito-monita%20organizer" style="color:var(--teal);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--teal2);padding:7px 14px;border-radius:8px">Vote</a>
         </li>
         <li class="idea" data-idea="songvote" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
           <span><span style="font-weight:600">Songvote</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Party guests vote on the next song from their phones.</span></span>
-          <a href="mailto:vercodex.dev@gmail.com?subject=Vote%3A%20Songvote" style="color:var(--teal);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--teal2);padding:7px 14px;border-radius:8px">Vote</a>
         </li>
       </ul>
-      <a href="mailto:vercodex.dev@gmail.com?subject=App%20idea%20for%20Vercodex" style="display:inline-block;background:var(--gold);color:#15181B;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">Suggest an app</a>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer style="border-top:1px solid var(--line);background:var(--panel)">
-    <div style="max-width:1200px;margin:0 auto;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:12px">
             <img src="img/logo.svg" alt="" width="34" height="34" style="display:block">
         <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
