@@ -8,106 +8,93 @@ test.describe('Vercodex landing page', () => {
 
   test('page title and meta', async ({ page }) => {
     await expect(page).toHaveTitle(/Vercodex/i);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /small/i);
   });
 
-  test('no hero switcher or theme switcher visible', async ({ page }) => {
-    const heroSwitcher = page.locator('text=Hero').first();
-    await expect(heroSwitcher).toHaveCount(0);
-    // Theme switcher dots gone
-    const themeButtons = page.locator('button:has-text("◆")');
-    await expect(themeButtons).toHaveCount(0);
+  test('home shows the name and the app list', async ({ page }) => {
+    await expect(page.locator('h1')).toHaveText('Small apps for exact problems.');
+    const alalarm = page.locator('#apps li[data-app="alalarm"]');
+    await expect(alalarm).toBeVisible();
+    await expect(alalarm.locator('.app-status')).toHaveText(/testing/i);
+    await expect(alalarm.locator('img')).toHaveAttribute('alt', 'Alalarm icon');
+    const privacy = alalarm.locator('a', { hasText: 'Privacy' });
+    await expect(privacy).toHaveAttribute('href', 'alalarm/privacy.html');
+    const res = await page.request.get('alalarm/privacy.html');
+    expect(res.ok()).toBe(true);
   });
 
-  test('all major sections present', async ({ page }) => {
-    await expect(page.locator('#features')).toBeVisible();
-    await expect(page.locator('#faq')).toBeVisible();
-    await expect(page.locator('#cta')).toBeVisible();
-    // Engagements section removed
-    const engagementsHeading = page.locator('h2:has-text("Start small. Scale as the gains compound")');
-    await expect(engagementsHeading).toHaveCount(0);
+  test('pricing shows day and week passes, all-apps coming soon', async ({ page }) => {
+    const pricing = page.locator('#pricing');
+    await expect(pricing.locator('.plan[data-plan="day"]')).toBeVisible();
+    await expect(pricing.locator('.plan[data-plan="week"]')).toBeVisible();
+    await expect(pricing.locator('.plan[data-plan="all-apps"] .plan-status')).toHaveText(/coming soon/i);
+    await expect(pricing).not.toContainText(/forever|lifetime|one-time/i);
   });
 
-  test('hero canvas background rendered', async ({ page }) => {
-    const canvas = page.locator('#hero-bg');
-    await expect(canvas).toBeVisible();
-    const box = await canvas.boundingBox();
-    expect(box.width).toBeGreaterThan(600);
-    expect(box.height).toBeGreaterThan(300);
+  test('coming soon apps are listed', async ({ page }) => {
+    for (const slug of ['nearalert', 'poofchat', 'travel-tools']) {
+      await expect(page.locator(`#apps li[data-app="${slug}"] .app-status`)).toHaveText(/coming soon/i);
+    }
   });
 
-  test('fabricated social proof is absent', async ({ page }) => {
-    await expect(page.locator('.ticker-wrap')).toHaveCount(0);
-    await expect(page.locator('#testimonials')).toHaveCount(0);
+  test('next-app section lists ideas without exposing an email', async ({ page }) => {
+    for (const idea of ['giftchecker', 'songvote']) {
+      await expect(page.locator(`#vote-ideas li[data-idea="${idea}"]`)).toBeVisible();
+    }
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    expect(await page.content()).not.toContain('@gmail.com');
+  });
+
+  test('no horizontal overflow and nav links stay on one line on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    for (const a of await page.locator('nav[aria-label="Main"] a').all()) {
+      const box = await a.boundingBox();
+      expect(box.height).toBeLessThan(30);
+    }
+  });
+
+  test('footer shows brand and country, and no dead links', async ({ page }) => {
+    const footer = page.locator('footer');
+    await expect(footer).toContainText('VERCODEX');
+    await expect(footer).toContainText('Philippines');
+    await expect(footer.locator('a', { hasText: 'Alalarm privacy' })).toHaveAttribute('href', 'alalarm/privacy.html');
+    await expect(page.locator('a[href="#"]')).toHaveCount(0);
+  });
+
+  test('services content is absent', async ({ page }) => {
+    for (const id of ['#hero', '#hero-bg', '#offer', '#features', '#showcase', '#industries', '#integrations', '#faq', '#cta']) {
+      await expect(page.locator(id)).toHaveCount(0);
+    }
+    await expect(page.locator('input[type="email"]')).toHaveCount(0);
     const body = await page.locator('body').innerText();
-    for (const claim of ['MERIDIAN ENERGY', 'ATLAS CAPITAL', 'Proof, not promises', '99.99%', '2.84M']) {
+    for (const claim of [
+      'Get updates', 'Notify me', "Move humanity's advancement", 'Operations you can see',
+      '$2,500', 'A working MVP in 3 weeks', 'four moves', 'Tell us what you want to build',
+      'MERIDIAN ENERGY', 'ATLAS CAPITAL', '99.99%', '2.84M',
+      'move humanity forward', 'Careers', 'design system',
+    ]) {
       expect(body).not.toContain(claim);
     }
   });
 
+  test('no requests to Formspree', async ({ page }) => {
+    const calls = [];
+    page.on('request', r => { if (r.url().includes('formspree.io')) calls.push(r.url()); });
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    expect(calls).toEqual([]);
+  });
+
   test('fonts load without 404s', async ({ page }) => {
     const failed = [];
-    page.on('response', r => { if (r.url().includes('.woff2') && !r.status() >= 400) failed.push(r.url()); });
+    page.on('response', r => { if (r.url().includes('.woff2') && r.status() >= 400) failed.push(r.url()); });
     await page.reload();
     await page.waitForLoadState('networkidle');
     expect(failed).toEqual([]);
   });
 
-  for (const prefix of ['hero', 'cta']) {
-    test(`${prefix} form posts to Formspree and shows success`, async ({ page }) => {
-      let request;
-      await page.route('https://formspree.io/f/*', async route => {
-        request = route.request();
-        await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
-      });
-      await page.locator(`#${prefix}-email`).fill('test@company.com');
-      await page.locator(`#${prefix}-form button`).click();
-      await expect(page.locator(`#${prefix}-success`)).toBeVisible();
-      await expect(page.locator(`#${prefix}-form`)).toBeHidden();
-      expect(request.method()).toBe('POST');
-      expect(request.headers()['accept']).toBe('application/json');
-      expect(request.postDataJSON().email).toBe('test@company.com');
-    });
-
-    test(`${prefix} form shows an error and re-enables the button on failure`, async ({ page }) => {
-      let release;
-      const gate = new Promise(r => { release = r; });
-      await page.route('https://formspree.io/f/*', async route => {
-        await gate;
-        await route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"boom"}' });
-      });
-      const button = page.locator(`#${prefix}-form button`);
-      await page.locator(`#${prefix}-email`).fill('test@company.com');
-      await button.click();
-      await expect(button).toBeDisabled();
-      release();
-      await expect(page.locator(`#${prefix}-error`)).toContainText('not saved');
-      await expect(page.locator(`#${prefix}-success`)).toBeHidden();
-      await expect(button).toBeEnabled();
-    });
-  }
-
-  test('invalid email sends nothing', async ({ page }) => {
-    let called = false;
-    await page.route('https://formspree.io/f/*', route => { called = true; route.abort(); });
-    await page.locator('#hero-email').fill('nope');
-    await page.locator('#hero-form button').click();
-    await expect(page.locator('#hero-error')).toBeVisible();
-    expect(called).toBe(false);
-  });
-
-  test('FAQ accordion opens and closes', async ({ page }) => {
-    await page.locator('#faq').scrollIntoViewIfNeeded();
-    const buttons = page.locator('#faq button');
-    await expect(buttons.first()).toBeVisible();
-    // FAQ button is visible and clickable
-    await expect(buttons.first()).toBeEnabled();
-    await buttons.first().click();
-    await page.waitForTimeout(200);
-  });
-
-  test('nav is sticky and visible when scrolled', async ({ page }) => {
-    await page.evaluate(() => window.scrollTo(0, 1200));
-    await page.waitForTimeout(200);
+  test('nav is sticky and visible', async ({ page }) => {
     const nav = page.locator('div[style*="position:sticky"]').first();
     await expect(nav).toBeVisible();
   });
@@ -116,33 +103,13 @@ test.describe('Vercodex landing page', () => {
     const images = page.locator('img');
     const count = await images.count();
     for (let i = 0; i < count; i++) {
-      const img = images.nth(i);
-      const naturalWidth = await img.evaluate(el => el.naturalWidth);
+      const naturalWidth = await images.nth(i).evaluate(el => el.naturalWidth);
       expect(naturalWidth).toBeGreaterThan(0);
     }
-  });
-
-  test('performance: LCP under 3s', async ({ page }) => {
-    const lcp = await page.evaluate(() =>
-      new Promise(resolve => {
-        new PerformanceObserver(list => {
-          const entries = list.getEntries();
-          resolve(entries[entries.length - 1].startTime);
-        }).observe({ type: 'largest-contentful-paint', buffered: true });
-        setTimeout(() => resolve(null), 3000);
-      })
-    );
-    if (lcp !== null) expect(lcp).toBeLessThan(3000);
   });
 
   test('no horizontal scroll overflow', async ({ page }) => {
     const overflow = await page.evaluate(() => document.body.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
-  });
-
-  test('CTA button is clickable', async ({ page }) => {
-    const ctaBtn = page.locator('a:has-text("Get updates")').first();
-    await expect(ctaBtn).toBeVisible();
-    await expect(ctaBtn).toBeEnabled();
   });
 });

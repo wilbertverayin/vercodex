@@ -1,398 +1,174 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<title>Vercodex</title>
+<title>Vercodex · Small apps for exact problems</title>
+<meta name="description" content="Small Android apps that each do one job. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="css/styles.css">
+<style>
+  nav a { white-space: nowrap; }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 20px !important; padding-right: 20px !important; }
+    #home { padding-top: 56px !important; padding-bottom: 64px !important; }
+    #apps .app { gap: 14px !important; padding: 16px !important; }
+    #apps .app > :first-child { width: 48px !important; height: 48px !important; font-size: 20px !important; }
+    nav[aria-label="Main"] { gap: 14px !important; }
+  }
+</style>
 </head>
 <body>
-<div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
+<div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
 
   <!-- ============ NAV ============ -->
   <div style="position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
-    <div style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
       <div style="display:flex;align-items:center;gap:13px">
-        <svg width="30" height="30" viewBox="-120 -120 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" style="display:block">
-          <g transform="rotate(0)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(60)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(120)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(180)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(240)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(300)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        </svg>
+        <img src="img/logo.svg" alt="" width="30" height="30" style="display:block">
         <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em">VERCODEX</span>
       </div>
-      <div style="display:flex;align-items:center;gap:30px">
-        <a href="#features" class="nav-link" data-section="features" style="font-size:14px;text-decoration:none">Platform</a>
-        <a href="#industries" class="nav-link" data-section="industries" style="font-size:14px;text-decoration:none">Industries</a>
-        <a href="#faq" class="nav-link" data-section="faq" style="font-size:14px;text-decoration:none">FAQ</a>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px">
-        <a href="#cta" style="font-family:'IBM Plex Sans';font-weight:600;font-size:13px;color:#0c1416;background:var(--teal);border:none;padding:10px 18px;border-radius:9px;cursor:pointer;text-decoration:none" style-hover="filter:brightness(1.08)">Get updates</a>
-      </div>
+      <nav aria-label="Main" style="display:flex;gap:22px;font-size:14px">
+        <a href="#apps" style="color:var(--text);text-decoration:none;opacity:.8">Apps</a>
+        <a href="#pricing" style="color:var(--text);text-decoration:none;opacity:.8">Pricing</a>
+        <a href="#next-app" style="color:var(--text);text-decoration:none;opacity:.8">Next app</a>
+      </nav>
     </div>
   </div>
 
-  <!-- ============ HERO ============ -->
-  <div id="hero" class="vc-section" style="justify-content:flex-start">
-  <div style="position:relative;max-width:1200px;margin:0 auto;padding:120px 40px 110px;text-align:center;overflow:hidden;width:100%">
-    <canvas id="hero-bg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
-    <div style="display:none">
-      <svg width="640" height="640" viewBox="-120 -120 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" style="display:block;animation:vcfloat 9s ease-in-out infinite">
-        <g transform="rotate(0)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        <g transform="rotate(60)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        <g transform="rotate(120)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        <g transform="rotate(180)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        <g transform="rotate(240)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        <g transform="rotate(300)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-      </svg>
-    </div>
-    <div style="position:relative">
-      <div style="display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:999px;margin-bottom:30px"><span style="width:6px;height:6px;border-radius:50%;background:var(--teal)"></span>For the industries that power progress</div>
-      <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:74px;line-height:1.02;letter-spacing:-0.03em;max-width:16ch;margin:0 auto;text-wrap:balance">Move humanity's advancement <span style="color:var(--teal)">forward.</span></h1>
-      <p style="margin:26px auto 0;font-size:18px;line-height:1.6;color:var(--muted);max-width:60ch">Vercodex builds the applications that high-stakes industries run on — energy, capital, aerospace, life sciences and advanced manufacturing. Less friction, more output, measurable progress.</p>
-      <div style="margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:14px">
-        <div id="hero-success" role="status" style="display:none;align-items:center;gap:10px;background:var(--tealSoft);border:1px solid var(--teal2);padding:14px 22px;border-radius:12px;font-size:15px;color:var(--text)"><span style="width:20px;height:20px;border-radius:50%;background:var(--teal);color:#0c1416;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">✓</span>You're on the list — we'll be in touch.</div>
-        <div id="hero-form" style="display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);padding:7px 7px 7px 8px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)">
-          <input id="hero-email" type="email" placeholder="you@company.com" style="font-family:'IBM Plex Sans';font-size:15px;color:var(--text);background:transparent;border:none;outline:none;padding:11px 14px;width:280px">
-          <button onclick="vcSubmit('hero')" style="font-family:'IBM Plex Sans';font-weight:600;font-size:15px;color:#0c1416;background:var(--teal);border:none;padding:11px 24px;border-radius:9px;cursor:pointer;white-space:nowrap">Notify me</button>
-        </div>
-        <div id="hero-error" role="alert" style="display:none;font-size:14px;color:#D2604A;max-width:420px;text-align:center"></div>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">No spam. Product updates and early access only.</span>
-      </div>
-    </div>
-  </div>
-  </div><!-- /hero -->
-  <div id="offer" class="vc-section" style="max-width:1200px;margin:0 auto;padding:88px 40px 0;width:100%">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">For founders</div>
-    <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:42px;line-height:1.06;letter-spacing:-0.025em;max-width:20ch;margin:0">A working MVP in 3 weeks, for a fixed price.</h2>
-    <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--muted);max-width:60ch">You have the idea and the first customers in mind. We build the first version, put it in their hands, and hand you the code.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px">
-      <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:10px">
-        <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:30px;letter-spacing:-0.02em;white-space:nowrap">$2,500 to $5,000</span>
-        <span style="font-size:14px;line-height:1.6;color:var(--muted)">One fixed price, agreed with the scope before work starts. No hourly billing.</span>
-      </div>
-      <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:10px">
-        <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:30px;letter-spacing:-0.02em;white-space:nowrap">3 weeks</span>
-        <span style="font-size:14px;line-height:1.6;color:var(--muted)">From kickoff to a deployed app your first users can open.</span>
-      </div>
-      <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:10px">
-        <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:30px;letter-spacing:-0.02em;white-space:nowrap">Web or mobile</span>
-        <span style="font-size:14px;line-height:1.6;color:var(--muted)">You own the code, the accounts and the deployment from day one.</span>
-      </div>
-    </div>
-    <a href="#cta" style="align-self:flex-start;display:inline-block;margin-top:28px;font-family:'IBM Plex Sans';font-weight:600;font-size:15px;color:#0c1416;background:var(--teal);padding:12px 24px;border-radius:10px;text-decoration:none">Ask about your MVP</a>
-  </div>
-  <!-- ============ FEATURES ============ -->
-  <div id="features" class="vc-section" data-animate style="max-width:1200px;margin:0 auto;padding:104px 40px;width:100%">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap">
-      <div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Platform</div>
-        <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:42px;line-height:1.06;letter-spacing:-0.025em;max-width:18ch">Everything built to compound, nothing built to impress.</h2>
-      </div>
-      <p style="font-size:15px;line-height:1.6;color:var(--muted);max-width:38ch">Each application ships with the foundations the world's most demanding sectors require — from day one.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">01</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Built to scale</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Systems engineered for millions of operations a second — without breaking stride or budget.</span>
-        </div>
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">02</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Measurable by default</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Every deployment ships with the metrics that prove it actually moved the needle.</span>
-        </div>
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">03</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Industry-grade security</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Audit trails, isolation and compliance built in from the very first commit.</span>
-        </div>
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">04</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Runs anywhere</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Any region, any cloud, close to where the real work happens. No lock-in.</span>
-        </div>
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">05</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Human-centered</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Interfaces your team actually wants to use — not ones they merely tolerate.</span>
-        </div>
-        <div class="vc-card" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gold)">06</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.01em">Always forward</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Continuous delivery that compounds. Every cycle leaves you measurably further ahead.</span>
-        </div>
-    </div>
-  </div>
+  <!-- ============ HOME ============ -->
+  <main id="home" class="wrap" style="flex:1;max-width:960px;margin:0 auto;padding:96px 40px 104px;width:100%">
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px">Vercodex · small apps</p>
+    <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:16ch">Small apps for exact problems.</h1>
+    <p style="margin:22px 0 0;font-size:19px;line-height:1.6;color:var(--muted);max-width:50ch">Each app does one job well. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.</p>
+    <p style="margin:30px 0 0;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="#apps" style="background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">See the apps</a>
+      <a href="#pricing" style="border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">How pricing works</a>
+    </p>
 
-  <!-- ============ SHOWCASE ============ -->
-  <div id="showcase" class="vc-section" data-animate style="border-top:1px solid var(--line);background:var(--panel)">
-    <div style="max-width:1200px;margin:0 auto;padding:104px 40px;display:grid;grid-template-columns:0.95fr 1.05fr;gap:64px;align-items:center">
-      <div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:14px">The product</div>
-        <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:40px;line-height:1.07;letter-spacing:-0.025em;max-width:16ch">Operations you can see, measure and trust.</h2>
-        <p style="margin-top:20px;font-size:16px;line-height:1.65;color:var(--muted);max-width:46ch">Every system we ship is instrumented end to end. Real-time throughput, uptime and cost — surfaced where the decisions actually get made.</p>
-        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;gap:13px;align-items:flex-start">
-              <span style="width:22px;height:22px;border-radius:7px;background:var(--tealSoft);border:1px solid var(--teal2);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal)"></span></span>
-              <span style="font-size:15px;line-height:1.5;color:var(--text)">Live throughput, uptime and cost in a single pane of glass.</span>
-            </div>
-            <div style="display:flex;gap:13px;align-items:flex-start">
-              <span style="width:22px;height:22px;border-radius:7px;background:var(--tealSoft);border:1px solid var(--teal2);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal)"></span></span>
-              <span style="font-size:15px;line-height:1.5;color:var(--text)">Alerting tuned to your thresholds, not generic defaults.</span>
-            </div>
-            <div style="display:flex;gap:13px;align-items:flex-start">
-              <span style="width:22px;height:22px;border-radius:7px;background:var(--tealSoft);border:1px solid var(--teal2);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal)"></span></span>
-              <span style="font-size:15px;line-height:1.5;color:var(--text)">Exportable reports that prove ROI to the people who fund the work.</span>
-            </div>
-        </div>
-      </div>
-      <div style="border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden">
-        <div style="display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line)">
-          <span style="width:10px;height:10px;border-radius:50%;background:#D2604A"></span><span style="width:10px;height:10px;border-radius:50%;background:var(--gold)"></span><span style="width:10px;height:10px;border-radius:50%;background:#3DBE8B"></span>
-          <span style="margin-left:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">vercodex / control</span>
-        </div>
-        <div style="padding:24px">
-          <div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding:16px;background:var(--panel);border-radius:12px;border:1px solid var(--line)">
-            <div style="flex:1;height:35%;background:var(--teal2);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:55%;background:var(--teal2);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:45%;background:var(--teal2);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:70%;background:var(--teal);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:60%;background:var(--teal2);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:85%;background:var(--teal);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:74%;background:var(--teal2);border-radius:4px 4px 0 0"></div>
-            <div style="flex:1;height:100%;background:var(--gold);border-radius:4px 4px 0 0"></div>
+    <!-- APPS -->
+    <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">Apps</h2>
+    <ul id="apps" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+      <li class="app" data-app="alalarm" style="display:flex;align-items:flex-start;gap:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px 24px">
+        <img src="img/alalarm-icon.png" alt="Alalarm icon" width="64" height="64" style="border-radius:14px;flex:none">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Alalarm</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:3px 9px;border-radius:999px">Testing</span>
           </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Interval alarm for Android: repeats every few minutes and rings on silent and locked. No ads.</p>
+          <p class="app-passes" style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 day</span>
+            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 week</span>
+          </p>
+          <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
+            <span style="color:var(--muted)">Google Play: coming soon</span>
+            <a href="alalarm/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
+          </p>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <div id="industries" class="vc-section" style="max-width:1200px;margin:0 auto;padding:104px 40px;width:100%">
-    <div style="margin-bottom:48px">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">How we work</div>
-      <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:42px;line-height:1.06;letter-spacing:-0.025em;max-width:20ch">From friction to compounding output in four moves.</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
-        <div style="border-top:2px solid var(--teal);padding-top:22px;display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:34px;color:var(--teal);line-height:1">01</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em">Map the friction</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">We study where your operation loses time, money or momentum.</span>
-        </div>
-        <div style="border-top:2px solid var(--teal);padding-top:22px;display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:34px;color:var(--teal);line-height:1">02</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em">Build the system</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">A focused application designed around your real workflow — not a generic template.</span>
-        </div>
-        <div style="border-top:2px solid var(--teal);padding-top:22px;display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:34px;color:var(--teal);line-height:1">03</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em">Deploy &amp; measure</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Ship to production with instrumentation live from day one.</span>
-        </div>
-        <div style="border-top:2px solid var(--teal);padding-top:22px;display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:34px;color:var(--teal);line-height:1">04</span>
-          <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em">Compound the gains</span>
-          <span style="font-size:14px;line-height:1.6;color:var(--muted)">Iterate on the metrics until progress becomes the default.</span>
-        </div>
-    </div>
-  </div>
-
-  <!-- ============ INTEGRATIONS ============ -->
-  <div id="integrations" class="vc-section" data-animate style="max-width:1200px;margin:0 auto;padding:104px 40px;width:100%">
-    <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:center">
-      <div>
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:14px">Fits your stack</div>
-        <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:38px;line-height:1.08;letter-spacing:-0.025em;max-width:16ch">We build on top of what you already run.</h2>
-        <p style="margin-top:18px;font-size:15px;line-height:1.65;color:var(--muted);max-width:42ch">No rip-and-replace. We connect to your clouds, warehouses and pipelines and meet your data where it lives.</p>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">AWS</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Google Cloud</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Azure</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Snowflake</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Databricks</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">PostgreSQL</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Apache Kafka</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Stripe</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Datadog</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Salesforce</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">dbt</span>
-          <span class="vc-card" style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:12px 18px;border-radius:11px">Twilio</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ FAQ ============ -->
-  <div id="faq" class="vc-section" data-animate style="max-width:860px;margin:0 auto;padding:60px 40px 104px;width:100%">
-    <div style="text-align:center;margin-bottom:44px">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Questions</div>
-      <h2 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:38px;letter-spacing:-0.025em">The things teams ask first.</h2>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden">
-          <button onclick="vcFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;color:var(--text)">
-            <span>What kinds of companies do you work with?</span>
-            <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:24px;color:var(--teal);flex:none;transition:transform .2s">+</span>
-          </button>
-          <div class="faq-answer" style="display:none;padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--muted)">Organizations in industries where technology directly moves the bottom line — energy, capital markets, aerospace, life sciences and advanced manufacturing. If friction is costing you time or money, we can help.</div>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden">
-          <button onclick="vcFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;color:var(--text)">
-            <span>Do you build from scratch or on top of our stack?</span>
-            <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:24px;color:var(--teal);flex:none;transition:transform .2s">+</span>
-          </button>
-          <div class="faq-answer" style="display:none;padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--muted)">Both. We frequently build new applications, and just as often layer focused systems on top of the clouds, warehouses and pipelines you already run. No rip-and-replace.</div>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden">
-          <button onclick="vcFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;color:var(--text)">
-            <span>How fast can we see something live?</span>
-            <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:24px;color:var(--teal);flex:none;transition:transform .2s">+</span>
-          </button>
-          <div class="faq-answer" style="display:none;padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--muted)">Pilots typically reach production in around six weeks. We instrument from day one, so you can measure impact as soon as it ships.</div>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden">
-          <button onclick="vcFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;color:var(--text)">
-            <span>Who owns the code we pay for?</span>
-            <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:24px;color:var(--teal);flex:none;transition:transform .2s">+</span>
-          </button>
-          <div class="faq-answer" style="display:none;padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--muted)">You do. Full ownership, full source, no lock-in. We build it to outlast our engagement.</div>
-        </div>
-        <div style="border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden">
-          <button onclick="vcFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;color:var(--text)">
-            <span>How do you measure success?</span>
-            <span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:24px;color:var(--teal);flex:none;transition:transform .2s">+</span>
-          </button>
-          <div class="faq-answer" style="display:none;padding:0 24px 22px;font-size:15px;line-height:1.65;color:var(--muted)">We agree on the metrics that matter before we write a line of code — throughput, hours saved, cost, uptime — and report against them continuously.</div>
-        </div>
-    </div>
-  </div>
-
-  <!-- ============ FINAL CTA ============ -->
-  <div id="cta" class="vc-section" style="max-width:1200px;margin:0 auto;padding:0 40px 104px;width:100%">
-    <div style="position:relative;border:1px solid var(--teal2);border-radius:24px;background:linear-gradient(160deg,var(--teal2),var(--bg));padding:72px 48px;text-align:center;overflow:hidden">
-      <div style="position:absolute;top:-80px;right:-60px;opacity:.08;pointer-events:none">
-        <svg width="360" height="360" viewBox="-120 -120 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round">
-          <g transform="rotate(0)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(60)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(120)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(180)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(240)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-          <g transform="rotate(300)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-        </svg>
-      </div>
-      <div style="position:relative">
-        <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:48px;line-height:1.05;letter-spacing:-0.03em;text-wrap:balance;max-width:18ch;margin:0 auto">Tell us what you want to build.</h2>
-        <p style="margin:18px auto 0;font-size:17px;line-height:1.6;color:#d4eaee;max-width:50ch">Leave your email and we'll reply to set up a short call about your MVP's scope and fixed price.</p>
-        <div style="margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px">
-          <div id="cta-success" role="status" style="display:none;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--teal2);padding:16px 26px;border-radius:13px;font-size:16px"><span style="width:22px;height:22px;border-radius:50%;background:var(--teal);color:#0c1416;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">✓</span>Thanks. We'll email you to set up a call.</div>
-          <div id="cta-form" style="display:flex;gap:10px;background:var(--bg);border:1px solid var(--line);padding:8px 8px 8px 10px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)">
-            <input id="cta-email" type="email" placeholder="you@company.com" style="font-family:'IBM Plex Sans';font-size:16px;color:var(--text);background:transparent;border:none;outline:none;padding:12px 16px;width:300px">
-            <button onclick="vcSubmit('cta')" style="font-family:'IBM Plex Sans';font-weight:600;font-size:16px;color:#0c1416;background:var(--teal);border:none;padding:12px 28px;border-radius:10px;cursor:pointer;white-space:nowrap">Get in touch</button>
+      </li>
+      <li class="app" data-app="nearalert" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">N</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Nearalert</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
           </div>
-          <div id="cta-error" role="alert" style="display:none;font-size:14px;color:#D2604A;max-width:420px;text-align:center"></div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Alarm that rings when you are near your stop, so you can sleep on the bus.</p>
+        </div>
+      </li>
+      <li class="app" data-app="poofchat" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">P</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Poofchat</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Chat by scanning a QR code. No need to swap numbers.</p>
+        </div>
+      </li>
+      <li class="app" data-app="travel-tools" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">T</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Travel Tools</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Trip checklist for visas and packing. One week pass covers one trip.</p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 10px">Pricing</h2>
+      <p style="font-family:'Archivo',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.02em;margin:0 0 8px">Just need it today?</p>
+      <p style="margin:0 0 26px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Most problems are short. An exam day, a trip, a busy week. Pay for exactly that, then it stops on its own.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div class="plan" data-plan="day" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 day</p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, today</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: exam tomorrow, so unlock Alalarm Pro for the day.</p>
+        </div>
+        <div class="plan" data-plan="week" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 week</p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, 7 days</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: a week of night shifts or a short trip.</p>
+        </div>
+        <div class="plan" data-plan="all-apps" style="border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:24px">
+          <p style="display:flex;align-items:center;gap:8px;margin:0">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">1 month</span>
+            <span class="plan-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:2px 8px;border-radius:999px">Coming soon</span>
+          </p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Every app, one month</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">One license that unlocks Pro in all Vercodex apps.</p>
         </div>
       </div>
-    </div>
-  </div>
+      <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">Passes never renew by themselves. Prices show in the app on Google Play.</p>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles">
+      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">How we build</h2>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No ads</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Nothing between you and the job.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No tracking</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Your data stays on your phone.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No auto-renew traps</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">A pass ends when its time is up.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">One job per app</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Small, fast and easy to trust.</p></li>
+      </ul>
+    </section>
+
+    <!-- NEXT APP -->
+    <section id="next-app" style="margin-top:88px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px">
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;margin:0 0 8px">What should we build next?</h2>
+      <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Ideas we are weighing for the next small app.</p>
+      <ul id="vote-ideas" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+        <li class="idea" data-idea="giftchecker" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
+          <span><span style="font-weight:600">Monito-monita organizer</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Draw names, share wishlists, set the budget for a gift exchange.</span></span>
+        </li>
+        <li class="idea" data-idea="songvote" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
+          <span><span style="font-weight:600">Songvote</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Party guests vote on the next song from their phones.</span></span>
+        </li>
+      </ul>
+    </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
-  <div style="border-top:1px solid var(--line);background:var(--panel)">
-    <div style="max-width:1200px;margin:0 auto;padding:56px 40px 40px">
-      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-            <svg width="34" height="34" viewBox="-120 -120 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--panel)" stroke-width="5" stroke-linejoin="round" style="display:block">
-              <g transform="rotate(0)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-              <g transform="rotate(60)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-              <g transform="rotate(120)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-              <g transform="rotate(180)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-              <g transform="rotate(240)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-              <g transform="rotate(300)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
-            </svg>
-            <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
-          </div>
-          <p style="font-size:14px;line-height:1.6;color:var(--muted);max-width:30ch">Applied software for the industries that move humanity forward.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:11px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Platform</div>
-          <a href="#features" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Capabilities</a>
-          <a href="#industries" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">How we work</a>
-          <a href="#pricing" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Engagements</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:11px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Company</div>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">About</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Careers</a>
-          <a href="#cta" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Contact</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:11px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Legal</div>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Privacy</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Terms</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Security</a>
-        </div>
+  <footer style="border-top:1px solid var(--line);background:var(--panel)">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+            <img src="img/logo.svg" alt="" width="34" height="34" style="display:block">
+        <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
+        <span style="font-size:14px;color:var(--muted)">Philippines</span>
       </div>
-      <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">© 2026 Vercodex. All rights reserved.</span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">Built on the Vercodex design system.</span>
-      </div>
+      <nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap">
+        <a href="alalarm/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Alalarm privacy</a>
+      </nav>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">© 2026 Vercodex</span>
     </div>
-  </div>
+  </footer>
 
 </div>
 
-<script>
-function vcFaq(btn) {
-  var answer = btn.parentElement.querySelector('.faq-answer');
-  var icon = btn.querySelector('span:last-child');
-  var open = answer.style.display !== 'none' && answer.style.display !== '';
-  document.querySelectorAll('.faq-answer').forEach(function(a) { a.style.display = 'none'; });
-  document.querySelectorAll('.faq-answer + * span:last-child, button span:last-child').forEach(function(i) {
-    if (i.textContent === '+' || i.textContent === '×') i.style.transform = '';
-  });
-  if (!open) {
-    answer.style.display = 'block';
-    icon.style.transform = 'rotate(45deg)';
-  }
-}
-var FORMSPREE_FORM_ID = 'mqpbzvvv';
-async function vcSubmit(prefix) {
-  var input = document.getElementById(prefix + '-email');
-  var button = document.querySelector('#' + prefix + '-form button');
-  var error = document.getElementById(prefix + '-error');
-  error.style.display = 'none';
-  if (!input || !/.+@.+\..+/.test(input.value)) {
-    error.textContent = 'Enter a valid email address.';
-    error.style.display = 'block';
-    return;
-  }
-  var label = button.textContent;
-  button.disabled = true;
-  input.disabled = true;
-  button.textContent = 'Sending...';
-  try {
-    var res = await fetch('https://formspree.io/f/' + FORMSPREE_FORM_ID, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: input.value, source: prefix })
-    });
-    if (!res.ok) throw new Error('status ' + res.status);
-    document.getElementById(prefix + '-form').style.display = 'none';
-    document.getElementById(prefix + '-success').style.display = 'flex';
-  } catch (e) {
-    error.textContent = 'Something went wrong and your email was not saved. Please try again.';
-    error.style.display = 'block';
-    button.disabled = false;
-    input.disabled = false;
-    button.textContent = label;
-  }
-}
-</script>
-<script src="js/app.js"></script>
 </body></html>
