@@ -10,6 +10,18 @@ test.describe('Vercodex landing page', () => {
     await expect(page).toHaveTitle(/Vercodex/i);
   });
 
+  test('home shows the name and the app list', async ({ page }) => {
+    await expect(page.locator('h1')).toHaveText('Vercodex');
+    const alalarm = page.locator('#apps li[data-app="alalarm"]');
+    await expect(alalarm).toBeVisible();
+    await expect(alalarm.locator('.app-status')).toHaveText(/testing/i);
+    await expect(alalarm.locator('img')).toHaveAttribute('alt', 'Alalarm icon');
+    const privacy = alalarm.locator('a', { hasText: 'Privacy' });
+    await expect(privacy).toHaveAttribute('href', 'alalarm/privacy.html');
+    const res = await page.request.get('alalarm/privacy.html');
+    expect(res.ok()).toBe(true);
+  });
+
   test('services content is absent', async ({ page }) => {
     for (const id of ['#hero', '#hero-bg', '#offer', '#features', '#showcase', '#industries', '#integrations', '#faq', '#cta']) {
       await expect(page.locator(id)).toHaveCount(0);
