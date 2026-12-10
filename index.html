@@ -20,15 +20,26 @@
         <img src="img/logo.svg" alt="" width="30" height="30" style="display:block">
         <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em">VERCODEX</span>
       </div>
+      <nav aria-label="Main" style="display:flex;gap:22px;font-size:14px">
+        <a href="#apps" style="color:var(--text);text-decoration:none;opacity:.8">Apps</a>
+        <a href="#pricing" style="color:var(--text);text-decoration:none;opacity:.8">Pricing</a>
+        <a href="#next-app" style="color:var(--text);text-decoration:none;opacity:.8">Next app</a>
+      </nav>
     </div>
   </div>
 
   <!-- ============ HOME ============ -->
-  <main id="home" style="flex:1;max-width:860px;margin:0 auto;padding:96px 40px 104px;width:100%">
-    <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:56px;line-height:1.04;letter-spacing:-0.03em;margin:0">Vercodex</h1>
-    <p style="margin:18px 0 0;font-size:18px;line-height:1.6;color:var(--muted);max-width:52ch">Small, focused apps that do one job well.</p>
+  <main id="home" style="flex:1;max-width:960px;margin:0 auto;padding:96px 40px 104px;width:100%">
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px">Vercodex · small apps</p>
+    <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:16ch">Small apps for exact problems.</h1>
+    <p style="margin:22px 0 0;font-size:19px;line-height:1.6;color:var(--muted);max-width:50ch">Each app does one job well. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.</p>
+    <p style="margin:30px 0 0;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="#apps" style="background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">See the apps</a>
+      <a href="#pricing" style="border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">How pricing works</a>
+    </p>
 
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:64px 0 18px">Apps</h2>
+    <!-- APPS -->
+    <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">Apps</h2>
     <ul id="apps" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
       <li class="app" data-app="alalarm" style="display:flex;align-items:flex-start;gap:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px 24px">
         <img src="img/alalarm-icon.png" alt="Alalarm icon" width="64" height="64" style="border-radius:14px;flex:none">
@@ -38,13 +49,103 @@
             <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:3px 9px;border-radius:999px">Testing</span>
           </div>
           <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Interval alarm for Android: repeats every few minutes and rings on silent and locked. No ads.</p>
-          <p style="margin:10px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
+          <p class="app-passes" style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 day</span>
+            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 week</span>
+          </p>
+          <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
             <span style="color:var(--muted)">Google Play: coming soon</span>
             <a href="alalarm/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
           </p>
         </div>
       </li>
+      <li class="app" data-app="nearalert" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">N</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Nearalert</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Alarm that rings when you are near your stop, so you can sleep on the bus.</p>
+        </div>
+      </li>
+      <li class="app" data-app="poofchat" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">P</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Poofchat</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Chat by scanning a QR code. No need to swap numbers.</p>
+        </div>
+      </li>
+      <li class="app" data-app="travel-tools" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
+        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">T</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Travel Tools</span>
+            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Trip checklist for visas and packing. One week pass covers one trip.</p>
+        </div>
+      </li>
     </ul>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 10px">Pricing</h2>
+      <p style="font-family:'Archivo',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.02em;margin:0 0 8px">Just need it today?</p>
+      <p style="margin:0 0 26px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Most problems are short. An exam day, a trip, a busy week. Pay for exactly that, then it stops on its own.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+        <div class="plan" data-plan="day" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 day</p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, today</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: exam tomorrow, so unlock Alalarm Pro for the day.</p>
+        </div>
+        <div class="plan" data-plan="week" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 week</p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, 7 days</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: a week of night shifts or a short trip.</p>
+        </div>
+        <div class="plan" data-plan="all-apps" style="border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:24px">
+          <p style="display:flex;align-items:center;gap:8px;margin:0">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">1 month</span>
+            <span class="plan-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:2px 8px;border-radius:999px">Coming soon</span>
+          </p>
+          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Every app, one month</p>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">One license that unlocks Pro in all Vercodex apps.</p>
+        </div>
+      </div>
+      <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">Passes never renew by themselves. Prices show in the app on Google Play.</p>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles">
+      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">How we build</h2>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No ads</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Nothing between you and the job.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No tracking</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Your data stays on your phone.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No auto-renew traps</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">A pass ends when its time is up.</p></li>
+        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">One job per app</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Small, fast and easy to trust.</p></li>
+      </ul>
+    </section>
+
+    <!-- NEXT APP -->
+    <section id="next-app" style="margin-top:88px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px">
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;margin:0 0 8px">What should we build next?</h2>
+      <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Vote for an idea below, or tell us one exact problem a small app could fix.</p>
+      <ul id="vote-ideas" style="list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px">
+        <li class="idea" data-idea="giftchecker" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
+          <span><span style="font-weight:600">Monito-monita organizer</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Draw names, share wishlists, set the budget for a gift exchange.</span></span>
+          <a href="mailto:vercodex.dev@gmail.com?subject=Vote%3A%20Monito-monita%20organizer" style="color:var(--teal);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--teal2);padding:7px 14px;border-radius:8px">Vote</a>
+        </li>
+        <li class="idea" data-idea="songvote" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
+          <span><span style="font-weight:600">Songvote</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Party guests vote on the next song from their phones.</span></span>
+          <a href="mailto:vercodex.dev@gmail.com?subject=Vote%3A%20Songvote" style="color:var(--teal);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--teal2);padding:7px 14px;border-radius:8px">Vote</a>
+        </li>
+      </ul>
+      <a href="mailto:vercodex.dev@gmail.com?subject=App%20idea%20for%20Vercodex" style="display:inline-block;background:var(--gold);color:#15181B;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">Suggest an app</a>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->

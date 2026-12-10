@@ -11,7 +11,7 @@ test.describe('Vercodex landing page', () => {
   });
 
   test('home shows the name and the app list', async ({ page }) => {
-    await expect(page.locator('h1')).toHaveText('Vercodex');
+    await expect(page.locator('h1')).toHaveText('Small apps for exact problems.');
     const alalarm = page.locator('#apps li[data-app="alalarm"]');
     await expect(alalarm).toBeVisible();
     await expect(alalarm.locator('.app-status')).toHaveText(/testing/i);
@@ -20,6 +20,31 @@ test.describe('Vercodex landing page', () => {
     await expect(privacy).toHaveAttribute('href', 'alalarm/privacy.html');
     const res = await page.request.get('alalarm/privacy.html');
     expect(res.ok()).toBe(true);
+  });
+
+  test('pricing shows day and week passes, all-apps coming soon', async ({ page }) => {
+    const pricing = page.locator('#pricing');
+    await expect(pricing.locator('.plan[data-plan="day"]')).toBeVisible();
+    await expect(pricing.locator('.plan[data-plan="week"]')).toBeVisible();
+    await expect(pricing.locator('.plan[data-plan="all-apps"] .plan-status')).toHaveText(/coming soon/i);
+    await expect(pricing).not.toContainText(/forever|lifetime|one-time/i);
+  });
+
+  test('coming soon apps are listed', async ({ page }) => {
+    for (const slug of ['nearalert', 'poofchat', 'travel-tools']) {
+      await expect(page.locator(`#apps li[data-app="${slug}"] .app-status`)).toHaveText(/coming soon/i);
+    }
+  });
+
+  test('vote list has giftchecker and songvote with vote links', async ({ page }) => {
+    for (const idea of ['giftchecker', 'songvote']) {
+      await expect(page.locator(`#vote-ideas li[data-idea="${idea}"] a`, { hasText: 'Vote' })).toHaveAttribute('href', /^mailto:/);
+    }
+  });
+
+  test('next-app section links to an app suggestion email', async ({ page }) => {
+    const link = page.locator('#next-app a', { hasText: 'Suggest an app' });
+    await expect(link).toHaveAttribute('href', /^mailto:/);
   });
 
   test('footer shows brand and country, and no dead links', async ({ page }) => {
