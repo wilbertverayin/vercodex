@@ -22,6 +22,14 @@ test.describe('Vercodex landing page', () => {
     expect(res.ok()).toBe(true);
   });
 
+  test('footer shows brand and country, and no dead links', async ({ page }) => {
+    const footer = page.locator('footer');
+    await expect(footer).toContainText('VERCODEX');
+    await expect(footer).toContainText('Philippines');
+    await expect(footer.locator('a', { hasText: 'Alalarm privacy' })).toHaveAttribute('href', 'alalarm/privacy.html');
+    await expect(page.locator('a[href="#"]')).toHaveCount(0);
+  });
+
   test('services content is absent', async ({ page }) => {
     for (const id of ['#hero', '#hero-bg', '#offer', '#features', '#showcase', '#industries', '#integrations', '#faq', '#cta']) {
       await expect(page.locator(id)).toHaveCount(0);
@@ -32,6 +40,7 @@ test.describe('Vercodex landing page', () => {
       'Get updates', 'Notify me', "Move humanity's advancement", 'Operations you can see',
       '$2,500', 'A working MVP in 3 weeks', 'four moves', 'Tell us what you want to build',
       'MERIDIAN ENERGY', 'ATLAS CAPITAL', '99.99%', '2.84M',
+      'move humanity forward', 'Careers', 'design system',
     ]) {
       expect(body).not.toContain(claim);
     }

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
+<div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
 
   <!-- ============ NAV ============ -->
   <div style="position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
@@ -30,7 +30,7 @@
   </div>
 
   <!-- ============ HOME ============ -->
-  <main id="home" style="max-width:860px;margin:0 auto;padding:96px 40px 104px;width:100%">
+  <main id="home" style="flex:1;max-width:860px;margin:0 auto;padding:96px 40px 104px;width:100%">
     <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:56px;line-height:1.04;letter-spacing:-0.03em;margin:0">Vercodex</h1>
     <p style="margin:18px 0 0;font-size:18px;line-height:1.6;color:var(--muted);max-width:52ch">Small, focused apps that do one job well.</p>
 
@@ -54,11 +54,9 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <div style="border-top:1px solid var(--line);background:var(--panel)">
-    <div style="max-width:1200px;margin:0 auto;padding:56px 40px 40px">
-      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+  <footer style="border-top:1px solid var(--line);background:var(--panel)">
+    <div style="max-width:1200px;margin:0 auto;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
             <svg width="34" height="34" viewBox="-120 -120 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--panel)" stroke-width="5" stroke-linejoin="round" style="display:block">
               <g transform="rotate(0)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
               <g transform="rotate(60)" fill="var(--gold)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
@@ -67,28 +65,15 @@
               <g transform="rotate(240)" fill="var(--teal)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
               <g transform="rotate(300)" fill="var(--silver)"><polygon points="4,-30 17,-60 17,-108 4,-108"></polygon><polygon points="-4,-30 -17,-60 -17,-108 -4,-108"></polygon></g>
             </svg>
-            <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
-          </div>
-          <p style="font-size:14px;line-height:1.6;color:var(--muted);max-width:30ch">Applied software for the industries that move humanity forward.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:11px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Company</div>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">About</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Careers</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:11px">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Legal</div>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Privacy</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Terms</a>
-          <a href="#" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8" style-hover="opacity:1;color:var(--teal)">Security</a>
-        </div>
+        <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
+        <span style="font-size:14px;color:var(--muted)">Philippines</span>
       </div>
-      <div style="margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">© 2026 Vercodex. All rights reserved.</span>
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">Built on the Vercodex design system.</span>
-      </div>
+      <nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap">
+        <a href="alalarm/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Alalarm privacy</a>
+      </nav>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">© 2026 Vercodex</span>
     </div>
-  </div>
+  </footer>
 
 </div>
 
