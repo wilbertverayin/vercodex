@@ -19,8 +19,20 @@ test.describe('Vercodex landing page', () => {
     await expect(alalarm.locator('img')).toHaveAttribute('alt', 'Alalarm icon');
     const privacy = alalarm.locator('a', { hasText: 'Privacy' });
     await expect(privacy).toHaveAttribute('href', 'alalarm/privacy.html');
-    const res = await page.request.get('alalarm/privacy.html');
-    expect(res.ok()).toBe(true);
+    await expect(alalarm.locator('a', { hasText: 'Support' })).toHaveAttribute('href', 'alalarm/support.html');
+    for (const path of ['alalarm/privacy.html', 'alalarm/support.html']) {
+      expect((await page.request.get(path)).ok()).toBe(true);
+    }
+  });
+
+  test('alalarm support page has contact placeholder, battery help and no stale purchase wording', async ({ page }) => {
+    await page.goto('alalarm/support.html');
+    await expect(page.locator('h1')).toHaveText('Alalarm Support');
+    await expect(page.locator('main')).toContainText('support email coming soon');
+    await expect(page.locator('summary', { hasText: 'Samsung' })).toBeVisible();
+    await expect(page.locator('summary', { hasText: 'Xiaomi' })).toBeVisible();
+    await page.goto('alalarm/privacy.html');
+    await expect(page.locator('main')).not.toContainText(/one-time purchase|App Store/i);
   });
 
   test('pricing shows day and week passes, all-apps coming soon', async ({ page }) => {
@@ -59,6 +71,7 @@ test.describe('Vercodex landing page', () => {
     await expect(footer).toContainText('VERCODEX');
     await expect(footer).toContainText('Philippines');
     await expect(footer.locator('a', { hasText: 'Alalarm privacy' })).toHaveAttribute('href', 'alalarm/privacy.html');
+    await expect(footer.locator('a', { hasText: 'Alalarm support' })).toHaveAttribute('href', 'alalarm/support.html');
     await expect(page.locator('a[href="#"]')).toHaveCount(0);
   });
 
