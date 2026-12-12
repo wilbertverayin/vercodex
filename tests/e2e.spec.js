@@ -114,3 +114,12 @@ test.describe('Vercodex landing page', () => {
     await expect(ctaBtn).toBeEnabled();
   });
 });
+
+test('labs section links to headance and its privacy page', async ({ page }) => {
+  await page.goto('/');
+  const labs = page.locator('#labs');
+  await expect(labs).toContainText('Headance');
+  await expect(labs.locator('a', { hasText: 'Play Headance' })).toHaveAttribute('href', 'https://headance-six.vercel.app/');
+  await labs.locator('a', { hasText: 'Privacy' }).click();
+  await expect(page).toHaveTitle('Headance Privacy Policy');
+});
