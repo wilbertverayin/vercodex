@@ -117,6 +117,15 @@ test.describe('Vercodex landing page', () => {
     await expect(page).toHaveTitle('Headance Privacy Policy');
   });
 
+  test('labs lists pickwise as beta with open and privacy links', async ({ page }) => {
+    const card = page.locator('#labs li[data-app="pickwise"]');
+    await expect(card.locator('.app-status')).toHaveText('Beta');
+    await expect(card.locator('a', { hasText: 'Open in browser' })).toHaveAttribute('href', 'https://pickwise.vercodex.com/');
+    await expect(page.locator('footer a', { hasText: 'Pickwise privacy' })).toHaveAttribute('href', 'pickwise/privacy.html');
+    await card.locator('a', { hasText: 'Privacy' }).click();
+    await expect(page).toHaveTitle('Pickwise Privacy Policy');
+  });
+
   test('services content is absent', async ({ page }) => {
     for (const id of ['#hero', '#hero-bg', '#offer', '#features', '#showcase', '#industries', '#integrations', '#faq', '#cta']) {
       await expect(page.locator(id)).toHaveCount(0);
