@@ -35,6 +35,36 @@ test.describe('Vercodex landing page', () => {
     await expect(page.locator('main')).not.toContainText(/one-time purchase|App Store/i);
   });
 
+  test('alalarm terms page names Google Play and commits to no price or pass length', async ({ page }) => {
+    await page.goto('alalarm/terms.html');
+    await expect(page.locator('h1')).toHaveText('Alalarm Terms of Use');
+    await expect(page.locator('main')).toContainText('Google Play');
+    await expect(page.locator('main')).not.toContainText(/₱|PHP|\$|one-time|lifetime|forever|per day|per week|1 day|7 days|one week/i);
+    await expect(page.locator('a[href="privacy.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="mailto:vercodex.dev@gmail.com"]')).toBeVisible();
+  });
+
+  test('poofchat pages exist, link to each other and give a contact', async ({ page }) => {
+    const home = page.locator('#apps li[data-app="poofchat"]');
+    await expect(home.locator('a', { hasText: 'Privacy' })).toHaveAttribute('href', 'poofchat/privacy.html');
+    await expect(home.locator('a', { hasText: 'Support' })).toHaveAttribute('href', 'poofchat/support.html');
+    await expect(home.locator('a', { hasText: 'Delete account' })).toHaveAttribute('href', 'poofchat/delete-account.html');
+    const expected = { privacy: 'Poofchat Privacy Policy', support: 'Poofchat Support', 'delete-account': 'Delete your Poofchat account' };
+    for (const [slug, h1] of Object.entries(expected)) {
+      await page.goto(`poofchat/${slug}.html`);
+      await expect(page.locator('h1')).toHaveText(h1);
+      await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute('href', 'mailto:vercodex.dev@gmail.com');
+      for (const href of await page.locator('main a[href$=".html"]').evaluateAll(els => els.map(e => e.getAttribute('href')))) {
+        expect((await page.request.get(new URL(href, page.url()).href)).ok()).toBe(true);
+      }
+    }
+    await page.goto('poofchat/privacy.html');
+    await expect(page.locator('main')).toContainText('18 and older');
+    await expect(page.locator('main')).toContainText('no photo or file sharing');
+    await page.goto('poofchat/delete-account.html');
+    await expect(page.locator('main')).toContainText('Delete my PoofChat');
+  });
+
   test('pricing shows day and week passes, all-apps coming soon', async ({ page }) => {
     const pricing = page.locator('#pricing');
     await expect(pricing.locator('.plan[data-plan="day"]')).toBeVisible();
@@ -72,6 +102,9 @@ test.describe('Vercodex landing page', () => {
     await expect(footer).toContainText('Philippines');
     await expect(footer.locator('a', { hasText: 'Alalarm privacy' })).toHaveAttribute('href', 'alalarm/privacy.html');
     await expect(footer.locator('a', { hasText: 'Alalarm support' })).toHaveAttribute('href', 'alalarm/support.html');
+    await expect(footer.locator('a', { hasText: 'Alalarm terms' })).toHaveAttribute('href', 'alalarm/terms.html');
+    await expect(footer.locator('a', { hasText: 'Poofchat privacy' })).toHaveAttribute('href', 'poofchat/privacy.html');
+    await expect(footer.locator('a', { hasText: 'Poofchat support' })).toHaveAttribute('href', 'poofchat/support.html');
     await expect(page.locator('a[href="#"]')).toHaveCount(0);
   });
 
