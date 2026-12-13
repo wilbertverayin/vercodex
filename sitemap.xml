@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vercodex.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://vercodex.com/alalarm/privacy.html alalarm/support.html alalarm/terms.html headance/privacy.html poofchat/delete-account.html poofchat/privacy.html poofchat/support.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/alalarm/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/alalarm/support.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/alalarm/terms.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/headance/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/poofchat/delete-account.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/poofchat/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://vercodex.com/poofchat/support.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
