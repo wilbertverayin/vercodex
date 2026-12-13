@@ -117,13 +117,18 @@ test.describe('Vercodex landing page', () => {
     await expect(page).toHaveTitle('Headance Privacy Policy');
   });
 
-  test('labs lists pickwise as beta with open and privacy links', async ({ page }) => {
-    const card = page.locator('#labs li[data-app="pickwise"]');
+  test('labs lists pickweigh as beta with open and privacy links', async ({ page }) => {
+    const card = page.locator('#labs li[data-app="pickweigh"]');
     await expect(card.locator('.app-status')).toHaveText('Beta');
-    await expect(card.locator('a', { hasText: 'Open in browser' })).toHaveAttribute('href', 'https://pickwise.vercodex.com/');
-    await expect(page.locator('footer a', { hasText: 'Pickwise privacy' })).toHaveAttribute('href', 'pickwise/privacy.html');
+    await expect(card.locator('a', { hasText: 'Open in browser' })).toHaveAttribute('href', 'https://pickweigh.vercodex.com/');
+    await expect(page.locator('footer a', { hasText: 'Pickweigh privacy' })).toHaveAttribute('href', 'pickweigh/privacy.html');
     await card.locator('a', { hasText: 'Privacy' }).click();
-    await expect(page).toHaveTitle('Pickwise Privacy Policy');
+    await expect(page).toHaveTitle('Pickweigh Privacy Policy');
+  });
+
+  test('old pickwise privacy url forwards to pickweigh', async ({ page }) => {
+    await page.goto('pickwise/privacy.html');
+    await expect(page).toHaveURL(/pickweigh\/privacy\.html$/);
   });
 
   test('services content is absent', async ({ page }) => {
