@@ -129,6 +129,8 @@ a:hover { text-decoration-thickness: 2px; }
 .doc { max-width: 720px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) 20px 96px; }
 .doc h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; }
 .doc h2 { margin: 44px 0 10px; font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+.doc h3 { margin: 24px 0 8px; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.doc h2 + h3 { margin-top: 16px; }
 .doc h1 + p { margin-top: 12px; }
 .doc p + p, .doc p + ul, .doc p + ol, .doc ul + p, .doc ol + p, .doc details + p { margin-top: 14px; }
 .doc ul, .doc ol { padding-left: 1.3em; }
@@ -141,9 +143,9 @@ a:hover { text-decoration-thickness: 2px; }
 .doc a { overflow-wrap: anywhere; }
 .doc details { border-bottom: 1px solid var(--silver-line); }
 .doc p + details { margin-top: 14px; }
-.doc summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
+.doc summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 10px 0; font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; }
 .doc summary::-webkit-details-marker { display: none; }
-.doc summary::after { content: ''; width: 9px; height: 9px; margin-right: 6px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 160ms ease-out; }
+.doc summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 160ms ease-out; }
 .doc details[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .doc details ol { padding-bottom: 18px; }
 
