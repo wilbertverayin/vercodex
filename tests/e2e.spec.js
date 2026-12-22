@@ -166,7 +166,8 @@ test.describe('Vercodex landing page', () => {
   });
 
   test('nav is sticky and visible', async ({ page }) => {
-    const nav = page.locator('div[style*="position:sticky"]').first();
+    const nav = page.locator('header.top');
+    await expect(nav).toHaveCSS('position', 'sticky');
     await expect(nav).toBeVisible();
   });
 

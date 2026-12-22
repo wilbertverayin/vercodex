@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <title>Vercodex: small Android apps for exact problems</title>
 <meta name="description" content="Small Android apps that each do one job. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.">
@@ -21,6 +22,8 @@
 <meta name="twitter:title" content="Vercodex: small Android apps for exact problems">
 <meta name="twitter:description" content="Small Android apps that each do one job. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.">
 <meta name="twitter:image" content="https://vercodex.com/img/og-image.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/hepta-slab-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -44,214 +47,152 @@
   }
  ]
 }</script>
-<style>
-  nav a { white-space: nowrap; }
-  @media (max-width: 600px) {
-    .wrap { padding-left: 20px !important; padding-right: 20px !important; }
-    #home { padding-top: 56px !important; padding-bottom: 64px !important; }
-    #apps .app { gap: 14px !important; padding: 16px !important; }
-    #apps .app > :first-child { width: 48px !important; height: 48px !important; font-size: 20px !important; }
-    nav[aria-label="Main"] { gap: 14px !important; }
-  }
-</style>
 </head>
 <body>
-<div style="--bg:#15181B;--panel:#1C2127;--panel2:#232A30;--line:#2C343B;--text:#E9EBED;--muted:#98A1A8;--teal:#2E97A8;--teal2:#1E6776;--tealSoft:#1B3940;--gold:#C4952D;--goldSoft:#3E331A;--silver:#B1B1AE;background:var(--bg);min-height:100vh;width:100%;display:flex;flex-direction:column;font-family:'IBM Plex Sans',sans-serif;color:var(--text);overflow-x:hidden">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="img/logo.svg" alt="" width="32" height="32">VERCODEX</a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#next-app">Next app</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- ============ NAV ============ -->
-  <div style="position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 82%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
-      <div style="display:flex;align-items:center;gap:13px">
-        <img src="img/logo.svg" alt="" width="30" height="30" style="display:block">
-        <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:19px;letter-spacing:-0.01em">VERCODEX</span>
-      </div>
-      <nav aria-label="Main" style="display:flex;gap:22px;font-size:14px">
-        <a href="#apps" style="color:var(--text);text-decoration:none;opacity:.8">Apps</a>
-        <a href="#pricing" style="color:var(--text);text-decoration:none;opacity:.8">Pricing</a>
-        <a href="#next-app" style="color:var(--text);text-decoration:none;opacity:.8">Next app</a>
-      </nav>
+<main id="home">
+  <div class="book">
+    <svg class="rays" viewBox="15 6 70 36" aria-hidden="true"><polygon points="43.27,41.67 35.24,34.13 17.23,24.92 33.08,37.49" fill="#C39B4A" /><polygon points="45.01,39.75 40.68,31.1 28.16,18.61 37.55,33.59" fill="#C39B4A" /><polygon points="47.53,38.39 46.48,28.65 39.08,12.31 42.67,29.88" fill="#C39B4A" /><polygon points="50,38 52,26.8 50,6 48,26.8" fill="#C39B4A" /><polygon points="52.47,38.39 57.33,29.88 60.92,12.31 53.52,28.65" fill="#C39B4A" /><polygon points="54.99,39.75 62.45,33.59 71.84,18.61 59.32,31.1" fill="#C39B4A" /><polygon points="56.73,41.67 66.92,37.49 82.77,24.92 64.76,34.13" fill="#C39B4A" /></svg>
+
+    <div class="page page-left">
+      <h1>Small apps for exact problems.</h1>
+      <p class="lead">Each app does one job well. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.</p>
+      <section id="labs">
+        <h2>Try now in your browser</h2>
+        <ul class="entries">
+          <li class="app" data-app="headance">
+            <img class="app-icon" src="img/headance-icon.svg" alt="Headance icon" width="56" height="56">
+            <div>
+              <h3>Headance <span class="app-status">Beta</span></h3>
+              <p>Party quiz for video calls. Answer by tilting your head left or right, or tap.</p>
+            <p class="app-links"><a class="go" href="https://headance-six.vercel.app/" target="_blank" rel="noopener">Play in browser</a><a href="headance/privacy.html">Privacy</a></p>
+            </div>
+          </li>
+          <li class="app" data-app="pickweigh">
+            <img class="app-icon" src="img/pickweigh-icon.svg" alt="Pickweigh icon" width="56" height="56" style="background:#FCF6EF">
+            <div>
+              <h3>Pickweigh <span class="app-status">Beta</span></h3>
+              <p>Compare options side by side. Weight the factors that matter to you and see which one scores best.</p>
+            <p class="app-links"><a class="go" href="https://pickweigh.vercodex.com/" target="_blank" rel="noopener">Open in browser</a><a href="pickweigh/privacy.html">Privacy</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
     </div>
+
+    <section class="page page-right">
+      <h2>On your phone</h2>
+      <ul id="apps" class="entries">
+          <li class="app" data-app="alalarm">
+            <img class="app-icon" src="img/alalarm-icon.png" alt="Alalarm icon" width="56" height="56">
+            <div>
+              <h3>Alalarm <span class="app-status">Testing</span></h3>
+              <p>Interval alarm for Android: repeats every few minutes and rings on silent and locked. No ads.</p>
+            <p class="app-passes">Pro for 1 day or 1 week. Google Play: coming soon.</p>
+            <p class="app-links"><a href="alalarm/support.html">Support</a><a href="alalarm/privacy.html">Privacy</a><a href="alalarm/terms.html">Terms</a></p>
+            </div>
+          </li>
+          <li class="app" data-app="nearalert">
+            <span class="app-icon plain" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28c5-6 8-10 8-14a8 8 0 1 0-16 0c0 4 3 8 8 14zM16 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
+            <div>
+              <h3>Nearalert <span class="app-status">Coming soon</span></h3>
+              <p>Alarm that rings when you are near your stop, so you can sleep on the bus.</p>
+            </div>
+          </li>
+          <li class="app" data-app="poofchat">
+            <img class="app-icon" src="img/poofchat-icon.svg" alt="Poofchat icon" width="56" height="56">
+            <div>
+              <h3>Poofchat <span class="app-status">Coming soon</span></h3>
+              <p>Chat by scanning a QR code. No need to swap numbers.</p>
+            <p class="app-links"><a href="poofchat/support.html">Support</a><a href="poofchat/privacy.html">Privacy</a><a href="poofchat/delete-account.html">Delete account</a></p>
+            </div>
+          </li>
+          <li class="app" data-app="travel-tools">
+            <span class="app-icon plain" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h22v15H5zM12 11V6h8v5M11 18.5l3.5 3.5 6.5-6.5"/></svg></span>
+            <div>
+              <h3>Travel Tools <span class="app-status">Coming soon</span></h3>
+              <p>Trip checklist for visas and packing. One week pass covers one trip.</p>
+            </div>
+          </li>
+      </ul>
+    </section>
   </div>
 
-  <!-- ============ HOME ============ -->
-  <main id="home" class="wrap" style="flex:1;max-width:960px;margin:0 auto;padding:96px 40px 104px;width:100%">
-    <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px">Vercodex · small apps</p>
-    <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:16ch">Small apps for exact problems.</h1>
-    <p style="margin:22px 0 0;font-size:19px;line-height:1.6;color:var(--muted);max-width:50ch">Each app does one job well. Pay for Pro for a day or a week, only when you need it. No ads, no tracking, no auto-renew.</p>
-    <p style="margin:30px 0 0;display:flex;gap:12px;flex-wrap:wrap">
-      <a href="#apps" style="background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">See the apps</a>
-      <a href="#pricing" style="border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px">How pricing works</a>
-    </p>
-
-    <!-- APPS -->
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">Apps</h2>
-    <ul id="apps" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
-      <li class="app" data-app="alalarm" style="display:flex;align-items:flex-start;gap:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px 24px">
-        <img src="img/alalarm-icon.png" alt="Alalarm icon" width="64" height="64" style="border-radius:14px;flex:none">
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Alalarm</span>
-            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:3px 9px;border-radius:999px">Testing</span>
-          </div>
-          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Interval alarm for Android: repeats every few minutes and rings on silent and locked. No ads.</p>
-          <p class="app-passes" style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">
-            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 day</span>
-            <span style="font-size:13px;border:1px solid var(--teal2);color:var(--teal);background:var(--tealSoft);padding:4px 10px;border-radius:999px">Pro for 1 week</span>
-          </p>
-          <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
-            <span style="color:var(--muted)">Google Play: coming soon</span>
-            <a href="alalarm/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
-            <a href="alalarm/support.html" style="color:var(--teal);text-decoration:none">Support</a>
-            <a href="alalarm/terms.html" style="color:var(--teal);text-decoration:none">Terms</a>
-          </p>
-        </div>
-      </li>
-      <li class="app" data-app="nearalert" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
-        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">N</div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Nearalert</span>
-            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
-          </div>
-          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Alarm that rings when you are near your stop, so you can sleep on the bus.</p>
-        </div>
-      </li>
-      <li class="app" data-app="poofchat" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
-        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">P</div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Poofchat</span>
-            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
-          </div>
-          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Chat by scanning a QR code. No need to swap numbers.</p>
-          <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
-            <a href="poofchat/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
-            <a href="poofchat/support.html" style="color:var(--teal);text-decoration:none">Support</a>
-            <a href="poofchat/delete-account.html" style="color:var(--teal);text-decoration:none">Delete account</a>
-          </p>
-        </div>
-      </li>
-      <li class="app" data-app="travel-tools" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
-        <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">T</div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Travel Tools</span>
-            <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Coming soon</span>
-          </div>
-          <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Trip checklist for visas and packing. One week pass covers one trip.</p>
-        </div>
-      </li>
-    </ul>
-
-    <section id="labs">
-      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:56px 0 18px">Labs</h2>
-      <ul style="list-style:none;margin:0;padding:0">
-        <li class="app" data-app="headance" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px">
-          <div aria-hidden="true" style="width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;color:var(--muted)">H</div>
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Headance</span>
-              <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Beta</span>
-            </div>
-            <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Party quiz for video calls. Answer by tilting your head left or right, or tap.</p>
-            <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
-              <a href="https://headance-six.vercel.app/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none">Play in browser</a>
-              <a href="headance/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
-            </p>
-          </div>
-        </li>
-        <li class="app" data-app="pickweigh" style="display:flex;align-items:flex-start;gap:20px;border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:20px 24px;margin-top:14px">
-          <img src="img/pickweigh-icon.svg" alt="Pickweigh icon" width="64" height="64" style="border-radius:14px;flex:none;background:#FCF6EF">
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:20px">Pickweigh</span>
-              <span class="app-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--silver);background:var(--panel2);padding:3px 9px;border-radius:999px">Beta</span>
-            </div>
-            <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--muted)">Compare options side by side. Weight the factors that matter to you and see which one scores best.</p>
-            <p style="margin:12px 0 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap">
-              <a href="https://pickweigh.vercodex.com/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none">Open in browser</a>
-              <a href="pickweigh/privacy.html" style="color:var(--teal);text-decoration:none">Privacy</a>
-            </p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- PRICING -->
-    <section id="pricing">
-      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 10px">Pricing</h2>
-      <p style="font-family:'Archivo',sans-serif;font-weight:800;font-size:32px;letter-spacing:-0.02em;margin:0 0 8px">Just need it today?</p>
-      <p style="margin:0 0 26px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Most problems are short. An exam day, a trip, a busy week. Pay for exactly that, then it stops on its own.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
-        <div class="plan" data-plan="day" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
-          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 day</p>
-          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, today</p>
-          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: exam tomorrow, so unlock Alalarm Pro for the day.</p>
-        </div>
-        <div class="plan" data-plan="week" style="border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px">
-          <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin:0">1 week</p>
-          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Pro for one app, 7 days</p>
-          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">Example: a week of night shifts or a short trip.</p>
-        </div>
-        <div class="plan" data-plan="all-apps" style="border:1px dashed var(--line);border-radius:16px;background:var(--bg);padding:24px">
-          <p style="display:flex;align-items:center;gap:8px;margin:0">
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">1 month</span>
-            <span class="plan-status" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);background:var(--goldSoft);padding:2px 8px;border-radius:999px">Coming soon</span>
-          </p>
-          <p style="font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin:10px 0 6px">Every app, one month</p>
-          <p style="margin:0;font-size:15px;line-height:1.55;color:var(--muted)">One license that unlocks Pro in all Vercodex apps.</p>
-        </div>
+  <section id="pricing" class="band">
+    <h2>Just need it today?</h2>
+    <p>Most problems are short. An exam day, a trip, a busy week. Pay for exactly that, then it stops on its own.</p>
+    <div class="plans">
+      <div class="plan" data-plan="day">
+        <div class="days" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>1 day</h3>
+        <p class="plan-what">Pro for one app, today</p>
+        <p class="soft">Example: exam tomorrow, so unlock Alalarm Pro for the day.</p>
       </div>
-      <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">Passes never renew by themselves. Prices show in the app on Google Play.</p>
-    </section>
-
-    <!-- PRINCIPLES -->
-    <section id="principles">
-      <h2 style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin:88px 0 18px">How we build</h2>
-      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No ads</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Nothing between you and the job.</p></li>
-        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No tracking</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Your data stays on your phone.</p></li>
-        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">No auto-renew traps</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">A pass ends when its time is up.</p></li>
-        <li style="border-top:2px solid var(--teal);padding-top:14px"><p style="font-weight:600;margin:0 0 4px">One job per app</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">Small, fast and easy to trust.</p></li>
-      </ul>
-    </section>
-
-    <!-- NEXT APP -->
-    <section id="next-app" style="margin-top:88px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px">
-      <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.02em;margin:0 0 8px">What should we build next?</h2>
-      <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:var(--muted);max-width:56ch">Ideas we are weighing for the next small app.</p>
-      <ul id="vote-ideas" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
-        <li class="idea" data-idea="giftchecker" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
-          <span><span style="font-weight:600">Monito-monita organizer</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Draw names, share wishlists, set the budget for a gift exchange.</span></span>
-        </li>
-        <li class="idea" data-idea="songvote" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px 18px">
-          <span><span style="font-weight:600">Songvote</span><span style="display:block;font-size:14px;color:var(--muted);margin-top:2px">Party guests vote on the next song from their phones.</span></span>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer style="border-top:1px solid var(--line);background:var(--panel)">
-    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:12px">
-            <img src="img/logo.svg" alt="" width="34" height="34" style="display:block">
-        <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:18px">VERCODEX</span>
-        <span style="font-size:14px;color:var(--muted)">Philippines</span>
+      <div class="plan" data-plan="week">
+        <div class="days" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>1 week</h3>
+        <p class="plan-what">Pro for one app, 7 days</p>
+        <p class="soft">Example: a week of night shifts or a short trip.</p>
       </div>
-      <nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap">
-        <a href="alalarm/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Alalarm privacy</a>
-        <a href="alalarm/support.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Alalarm support</a>
-        <a href="alalarm/terms.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Alalarm terms</a>
-        <a href="poofchat/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Poofchat privacy</a>
-        <a href="poofchat/support.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Poofchat support</a>
-        <a href="headance/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Headance privacy</a>
-        <a href="pickweigh/privacy.html" style="font-size:14px;color:var(--text);text-decoration:none;opacity:.8">Pickweigh privacy</a>
-      </nav>
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">© 2026 Vercodex</span>
+      <div class="plan" data-plan="all-apps">
+        <div class="days" aria-hidden="true"><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i><i class="later"></i></div>
+        <h3>1 month <span class="plan-status">Coming soon</span></h3>
+        <p class="plan-what">Every app, one month</p>
+        <p class="soft">One license that unlocks Pro in all Vercodex apps.</p>
+      </div>
     </div>
-  </footer>
+    <p class="note soft">Passes never renew by themselves. Prices show in the app on Google Play.</p>
+  </section>
 
-</div>
+  <div class="band split">
+    <section id="principles">
+      <h2>How we build</h2>
+      <ul class="rows">
+        <li><strong>No ads</strong> Nothing between you and the job.</li>
+        <li><strong>No tracking</strong> Your data stays on your phone.</li>
+        <li><strong>No auto-renew traps</strong> A pass ends when its time is up.</li>
+        <li><strong>One job per app</strong> Small, fast and easy to trust.</li>
+      </ul>
+    </section>
+    <section id="next-app">
+      <h2>What should we build next?</h2>
+      <p>Ideas we are weighing for the next small app.</p>
+      <ul id="vote-ideas" class="rows">
+        <li class="idea" data-idea="giftchecker"><strong>Monito-monita organizer</strong> Draw names, share wishlists, set the budget for a gift exchange.</li>
+        <li class="idea" data-idea="songvote"><strong>Songvote</strong> Party guests vote on the next song from their phones.</li>
+      </ul>
+    </section>
+  </div>
+</main>
 
-</body></html>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>VERCODEX</strong>
+      <p>Philippines<br>© 2026 Vercodex</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="foot-links">
+        <li><a href="alalarm/support.html">Alalarm support</a></li>
+        <li><a href="alalarm/privacy.html">Alalarm privacy</a></li>
+        <li><a href="alalarm/terms.html">Alalarm terms</a></li>
+        <li><a href="pickweigh/privacy.html">Pickweigh privacy</a></li>
+        <li><a href="poofchat/support.html">Poofchat support</a></li>
+        <li><a href="poofchat/privacy.html">Poofchat privacy</a></li>
+        <li><a href="headance/privacy.html">Headance privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
