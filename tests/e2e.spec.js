@@ -29,7 +29,7 @@ test.describe('Vercodex landing page', () => {
     await page.goto('alalarm/support.html');
     await expect(page.locator('h1')).toHaveText('Alalarm Support');
     await expect(page.locator('main')).toContainText('vercodex.dev@gmail.com');
-    await expect(page.locator('summary', { hasText: 'iPhone' })).toBeVisible();
+    await expect(page.locator('h3', { hasText: 'iPhone' })).toBeVisible();
     await expect(page.locator('summary', { hasText: 'Samsung' })).toBeVisible();
     await expect(page.locator('summary', { hasText: 'Xiaomi' })).toBeVisible();
     await page.goto('alalarm/privacy.html');
@@ -166,7 +166,8 @@ test.describe('Vercodex landing page', () => {
   });
 
   test('nav is sticky and visible', async ({ page }) => {
-    const nav = page.locator('div[style*="position:sticky"]').first();
+    const nav = page.locator('header.top');
+    await expect(nav).toHaveCSS('position', 'sticky');
     await expect(nav).toBeVisible();
   });
 
