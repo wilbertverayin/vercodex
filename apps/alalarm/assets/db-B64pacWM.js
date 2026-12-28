@@ -1,0 +1,1 @@
+import{F as e,L as t,ht as n,st as r,z as i}from"./index-OJTfjInU.js";var a=n(async()=>{await i();let n=await e();r(n.time_format),t(n.theme)});export{a as default};

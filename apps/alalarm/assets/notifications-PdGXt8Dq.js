@@ -1,0 +1,1 @@
+import{ht as e}from"./index-OJTfjInU.js";import{t}from"./useAlarmSync-Bne7xdB9.js";var n=e(()=>{t()});export{n as default};
