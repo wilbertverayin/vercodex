@@ -1,0 +1,1 @@
+import{P as e,ht as t}from"./index-OJTfjInU.js";var n=t(({app:t})=>{let n=e();t.use(n)});export{n as default};
